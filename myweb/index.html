@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syafaa - Welcome</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black text-white">
+
+    <div class="dynamic-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+        <div class="blob" id="cursor-blob"></div>
+    </div>
+
+    <header class="fixed top-0 w-full p-6 z-10">
+        <nav class="flex justify-center">
+            <ul class="flex space-x-6 sm:space-x-8 md:space-x-12">
+                <li><a href="#hero-section" class="text-white text-lg sm:text-xl font-normal hover:text-gray-300 transition duration-300 uppercase">home</a></li>
+                <li><a href="#about-section" class="text-white text-lg sm:text-xl font-normal hover:text-gray-300 transition duration-300 uppercase">about</a></li>
+                <li><a href="#" class="text-white text-lg sm:text-xl font-normal hover:text-gray-300 transition duration-300 uppercase">contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero-section" class="hero-section flex flex-col justify-center items-center text-center relative">
+        <div class="flex flex-col items-center">
+            <h1 class="text-6xl sm:text-7xl md:text-8xl font-bold mb-2 leading-none flex justify-center">
+                <span>s</span>
+                <span>y</span>
+                <span>a</span>
+                <span>f</span>
+                <span>a</span>
+                <span>a</span>
+            </h1>
+        </div>
+    </section>
+
+    <section id="about-section" class="min-h-screen flex flex-col justify-center items-center p-8 sm:p-12 md:p-16 relative">
+        <div class="rounded-lg p-6 sm:p-8 md:p-10 max-w-4xl w-full flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-10  z-0">
+            <div class="flex-shrink-0">
+            <img src="img/Desain tanpa judul.png" alt="Foto Profil Syafaa" class="w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 object-cover kotak-profil">
+            </div>
+            
+            <div class="text-center md:text-left flex-grow">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">Hello There!</h2>
+                <p class="text-lg sm:text-xl leading-relaxed">
+                    Hai, nama saya Ezar Athilla Musyafa. Biasanya saya dipanggil ezar, tetapi saya lebih suka jika orang memanggil saya dengan syafaa. Saya baru belajar dalam dunia web design.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about-section" class="min-h-screen flex flex-col justify-center items-center p-8 sm:p-12 md:p-16 relative">
+        <div class="bg-black bg-opacity-70 rounded-lg p-6 sm:p-8 md:p-10 max-w-4xl w-full flex flex-col-reverse md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-10 shadow-lg z-0">
+            <div class="grid grid-cols-2 gap-4 flex-shrink-0 w-full md:w-1/2">
+                <img src="img/faded_gallery-OfdOEdGYiuk-unsplash.jpg" alt="Hobby Photo 1" class="w-full object-cover rounded-lg rotate-img-1">
+                <img src="img/pawel-czerwinski-MPhDlNjTXZQ-unsplash.jpg" alt="Hobby Photo 2" class="w-full object-cover rounded-lg rotate-img-2">
+                <img src="img/pawel-czerwinski-MPhDlNjTXZQ-unsplash.jpg" alt="Hobby Photo 3" class="w-full object-cover rounded-lg rotate-img-1">
+                <img src="img/faded_gallery-OfdOEdGYiuk-unsplash.jpg" alt="Hobby Photo 4" class="w-full object-cover rounded-lg rotate-img-2">
+            </div>
+            <div class="text-center md:text-left flex-grow md:w-1/2 space-y-4">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">Hobby</h2>
+                <p class="text-lg sm:text-xl leading-relaxed">
+                    saya juga memiliki hobi untuk memotret sesuatu, entah itu abstrak, orang, pemandangan dan lain sebagainya, hehe cuma mau bilang aja sih kalo saya suka foto.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    const scrollArrow = document.getElementById('scroll-arrow');
+    const heroSection = document.getElementById('hero-section');
+    let heroSectionHeight = heroSection ? heroSection.offsetHeight : 0;
+
+    function handleScroll() {
+        if (scrollArrow && window.scrollY > heroSectionHeight - 50) {
+            scrollArrow.classList.add('hidden-arrow');
+        } else if (scrollArrow) {
+            scrollArrow.classList.remove('hidden-arrow');
+        }
+    }
+
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('resize', () => {
+        heroSectionHeight = heroSection ? heroSection.offsetHeight : 0;
+        handleScroll();
+    });
+    window.onload = handleScroll;
+
+    const cursorBlob = document.getElementById('cursor-blob');
+    
+    function moveBlob(e) {
+        if (!cursorBlob) return;
+        const x = e.clientX;
+        const y = e.clientY;
+
+        // Transformasi yang benar untuk memusatkan blob di kursor
+        const offsetX = 20;
+        cursorBlob.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(1.1)`;
+    }
+
+    document.addEventListener('mousemove', moveBlob);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        moveBlob({ clientX: 0, clientY: 0 });
+    });
+    </script>
+
+</body>
+</html>
